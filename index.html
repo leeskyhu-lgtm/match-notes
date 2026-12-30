@@ -1,28 +1,44 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102927">
+<meta name="theme-color" content="#10151f">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="192.png">
-<title>竞彩赛事报告</title>
+<title>信号雷达 · 竞彩赛事报告</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:640px;background:#edf2ef;color:#102927;font:15px/1.55 system-ui;word-break:normal;overflow-wrap:anywhere;padding-bottom:50px}
-header{background:#102927;color:white;padding:calc(22px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 26px 26px}
-strong{letter-spacing:3px;color:#99efba;font-size:12px}h1{font-size:27px;margin:12px 0 0}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button,label,input{border:0;border-radius:12px;font:inherit;padding:11px 13px;cursor:pointer;background:white;color:inherit}
-button,label{background:#24443f;font-size:14px}label{background:#a0f3bf;color:#102927;font-weight:bold}
-nav{margin-top:18px;justify-content:flex-start}main{padding:16px}input{width:100%;font-size:16px}article{padding:17px;margin:14px 0;background:white;border-radius:18px;box-shadow:0 3px 9px #1232}
-small,summary{color:#506963}summary{padding-top:12px;cursor:pointer}b{font-size:17px;flex:1;text-align:center}em{color:#81908d;font:12px system-ui}
-.bar{display:flex;height:9px;gap:2px;overflow:hidden;border-radius:10px;margin:18px 0 7px}
-i{background:#00845f}i+i{background:#b6c2bf}i+i+i{background:#547cdc}
-p{margin:10px 0}details{border-top:1px solid #e7ece9;margin-top:13px;font-size:14px}
-#status{font-size:13px;color:#c5dcd6}footer{text-align:center;font-size:13px;color:#516963}
+*{box-sizing:border-box}body{margin:0;background:#0c1018;color:#e6eefb;font:14px/1.55 system-ui;font-variant-numeric:tabular-nums;--gold:#ffb638;--dim:#9baec8;--line:#283346;--panel:#151c28;color-scheme:dark}
+header,.row,nav,.filters{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:14px 2%;background:#121924;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle,#ffbe47 6%,transparent 8% 38%,#a6763066 39% 42%,transparent 43%),conic-gradient(from 20deg,#ffb63899,transparent 26%);position:relative}.logo:before{content:"";position:absolute;inset:6px 7px auto auto;background:var(--gold);width:5px;height:5px;border-radius:50%}
+h1,h2,h3,p{margin:0}h1{color:var(--gold);font-size:20px}h1 small{font-size:11px;letter-spacing:2px;margin-left:8px}small,#status,footer,#guide,.meta{font-size:12px;color:var(--dim)}#freshness{color:var(--gold);font-size:13px}
+button,label,input,select{font:inherit;color:inherit;background:#192332;border:1px solid #324159;border-radius:7px;padding:8px 11px;cursor:pointer}
+button:hover,label:hover,button.active{border-color:#df9d36;background:#332a1b;color:var(--gold)}
+#reload{background:var(--gold);color:#16120d;font-weight:700;border-color:transparent}
+main{max-width:1640px;margin:auto;padding:14px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px}
+aside,section,.hero{border:1px solid var(--line);border-radius:11px;background:var(--panel);min-width:0;overflow:hidden}
+aside{align-self:start;position:sticky;top:10px}.filters{padding:10px}.filters input{min-width:0;width:100%;background:#0e1521}.filters button{white-space:nowrap}
+#cards{max-height:calc(100vh - 105px);overflow:auto}article button{width:100%;text-align:left;background:transparent;padding:12px;border:0;border-top:1px solid var(--line);border-radius:0}
+article button.active{box-shadow:inset 3px 0 var(--gold);background:#242729;color:#fff}article b{display:block;margin:4px 0}article small:first-child,.gold{color:var(--gold)}
+#detail,.stack{display:flex;flex-direction:column;gap:12px;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:12px}
+.hero{padding:15px 18px;background:linear-gradient(105deg,#1c2739,#131b27)}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin:12px 0;font-size:clamp(17px,2vw,24px);font-weight:700}.teams span{font-size:13px;color:#9baec8;padding:0 10px}
+h3{font-size:15px;padding:11px 14px;border-bottom:1px solid var(--line)}h3:before{content:"";display:inline-block;width:3px;height:13px;background:var(--gold);margin-right:8px;vertical-align:-1px}
+.pad{padding:13px 15px}p{margin-top:7px;color:#bfcee3;overflow-wrap:anywhere}.metric{display:flex;flex-direction:column;flex:1;text-align:center;gap:2px}.metric b{font-size:19px}.metric small{font-size:12px}.bar{display:flex;height:5px;gap:3px;margin-top:10px;border-radius:3px;overflow:hidden}
+select{max-width:52%}.up{color:#ff7279}.down{color:#41d6a2}.chart{width:100%;display:block;margin:10px 0 0;touch-action:pan-y}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500;background:#121925;position:sticky;top:0}td small{display:block}td:first-child{text-align:left;padding-left:12px}
+.scroll{max-height:318px;overflow:auto}.scroll td{white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.chips span{padding:4px 8px;background:#202c3e;border-radius:5px;color:#c5d7ef;font-size:13px}
+#guide,footer{max-width:1640px;margin:auto;padding:10px 16px}footer{text-align:center;padding-bottom:32px}#guide{background:#151c28}#guide summary{cursor:pointer}
+@media(max-width:1120px){.layout{grid-template-columns:1fr}.markets{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:820px){header{padding:12px;gap:10px}.brand{flex:1}.logo{width:28px;height:28px}h1{font-size:18px}h1 small{display:none}#date{font-size:12px}nav{font-size:13px}nav>*{padding:8px}header>div:nth-child(2){order:3;display:flex;justify-content:space-between;width:100%;flex-wrap:wrap}
+ main{display:block;padding:10px}aside{position:static;margin-bottom:10px;background:transparent;border:0}.filters{padding:0 0 8px}.filters input{font-size:16px;padding:8px 10px}
+ #cards{display:flex;gap:8px;scroll-snap-type:x proximity;padding-bottom:4px}article{flex:0 0 185px;scroll-snap-align:start}article button{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 11px;height:100%}article b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
+ .markets{display:flex}.pad,.hero{padding:12px}.scroll{max-height:270px}.hero small{font-size:12px}.teams{margin:10px 0}.metric b{font-size:17px}#guide{margin-top:4px}td,th{padding:8px 4px}}
+.jump{display:flex;overflow:auto;gap:6px;padding:4px 0;background:#0c1018;position:sticky;top:0;z-index:3}.jump a{flex:none;color:#bcd0e9;text-decoration:none;background:#1a2333;padding:8px 11px;border-radius:6px;font-size:13px}.jump a:hover,.jump a:focus{color:#ffbb43}section{scroll-margin-top:54px}
+@media(max-width:450px){.jump a{padding:7px 6px;font-size:12px}.jump{gap:3px}.brand{gap:7px}.logo{flex:none}}
 </style>
-<header><strong>⚽ 竞彩足球推荐平台</strong><h1 id="date">赛事报告</h1>
-<div id="freshness" style="color:#ffdf99;font-weight:600" role="status"></div>
-<div id="status" role="status">正在加载…</div>
-<nav><button id="reload">刷新数据</button><label for="file">导入报告</label><input hidden id="file" type="file" accept=".json,application/json"></nav></header>
-<main><aside id="guide" hidden style="margin-bottom:16px;font-size:14px"><div id="tip"></div><button hidden id="install" style="color:white;margin-top:8px">安装到手机</button></aside>
-<input type="search" id="query" placeholder="搜索球队、联赛或场次编号" aria-label="搜索比赛"><section id="cards"></section>
-<details><summary>如何添加到主屏幕？</summary><p>在安卓手机上打开 Chrome 菜单，或在 iPhone 上打开 Safari 的分享菜单，选择“添加到主屏幕”。安装和离线使用需先通过 HTTPS 访问。</p></details></main>
-<footer>开赛时间按设备所在时区显示 · 预测仅供参考</footer>
+<header><div class="brand"><div class="logo"></div><div><h1>信号雷达<small>RADAR</small></h1><small id="date">竞彩赛事报告</small></div></div>
+<div><div id="freshness"></div><div id="status" role="status">正在加载…</div></div>
+<nav><label for="file">导入报告</label><input hidden id="file" type="file" accept=".json,application/json"><button id="reload">刷新数据</button></nav></header>
+<main><aside><div class="filters"><input type="search" id="query" placeholder="搜索球队、联赛、场次" aria-label="搜索比赛"><button id="filter">有信号</button></div><div id="cards"></div></aside>
+<div id="detail"></div></main>
+<details id="guide" hidden><summary>如何安装到手机？</summary><div id="tip"></div><button hidden id="install">安装到手机</button></details>
+<footer>北京时间 · 盘口来自懂球帝公开页面 · 异动按采集快照计算 · 仅供研究，预测不代表赛果</footer>
 <script src="install.js"></script><script src="app.js"></script></html>

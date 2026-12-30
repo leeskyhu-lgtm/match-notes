@@ -3,8 +3,8 @@
   "short_name": "竞彩赛事报告",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#edf2ef",
-  "theme_color": "#102927",
+  "background_color": "#10151f",
+  "theme_color": "#10151f",
   "icons": [
     {
       "src": "192.png",
@@ -17,5 +17,6 @@
       "type": "image/png"
     }
   ],
-  "lang": "zh-CN", "release": 3
+  "lang": "zh-CN", "release": 4
 }
+
