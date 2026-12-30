@@ -45,6 +45,12 @@ function render(){
   if(!root.childElementCount) add(root,'p','暂无符合条件的比赛。')
 }
 let serial=0, localMode=false, lastRaw='', busy=false, tag=''
+function showDateStatus(){
+  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'})
+  const day=report?.business_date
+  el('freshness').textContent=!day?'':day<today?'历史报告 · 暂未加载今日赛程（北京时间 '+today+'）':
+    day>today?'后续销售日赛程 · 非今日比赛':'今日赛程（北京时间）'
+}
 function applyReport(raw,file){
   const data=JSON.parse(raw)
   if(!Array.isArray(data.predictions)||!data.predictions.every(p=>p?.match?.home && p.match.away && keys.every(k=>{
@@ -53,6 +59,7 @@ function applyReport(raw,file){
   }))) throw Error()
   const opened=new Set([...el('cards').querySelectorAll('details[open]')].map(d=>d.parentElement.dataset.match))
   report=data
+  showDateStatus()
   localMode=file
   lastRaw=raw
   el('date').textContent=(data.business_date||'赛事报告')+' · '+data.predictions.length+' 场比赛'
@@ -110,9 +117,10 @@ try{saved=localStorage.getItem('import')}catch{}
 if(saved)importReport(()=>saved)
 else refresh()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
-const release=2
+const release=3
 async function sync(){
   if(document.hidden)return
+  showDateStatus()
   refresh()
   try{
     const res=await fetch('app.webmanifest',{cache:'no-store'})
