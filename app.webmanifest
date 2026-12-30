@@ -1,0 +1,21 @@
+﻿{
+  "name": "竞彩足球推荐平台 · 赛事报告",
+  "short_name": "竞彩赛事报告",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#edf2ef",
+  "theme_color": "#102927",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "zh-CN", "release": 2
+}
